@@ -100,7 +100,7 @@
   ^Version [s]
   (let [v (->> (re-seq #"([0-9]+)|[a-zA-Z]+" s)
                (mapv (fn [[s n]] (if n (parse-long n) s))))]
-    (Version. (cond-> v (= "v" (first v)) (subvec 1)) s)))
+    (Version. (cond-> v (#{"v" "V"} (first v)) (subvec 1)) s)))
 
 (def empty-version (Version. [] nil))
 
