@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 <!-- ### Added -->
-<!-- ### Fixed -->
+### Fixed
+
+- `parse` now strips an uppercase `V` prefix, so `"V1.0"` equals `"1.0"` and `"v1.0"`
+
 <!-- ### Changed -->
 <!-- ### Removed -->
 

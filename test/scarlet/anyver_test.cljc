@@ -6,6 +6,7 @@
 (deftest coerce-test
   (is (version? (version "1.0")))
   (is (version? (version "v1.0")))
+  (is (version? (version "V1.0")))
   (is (version? (version [1 0])))
   (is (version? (version 1)))
   (is (version? (version (version "1.0"))))
@@ -61,6 +62,8 @@
   (is (pos? (version-compare "2147483651" "2147483650")))
 
   (is (zero? (version-compare "1.0" "v1.0")))
+  (is (zero? (version-compare "1.0" "V1.0")))
+  (is (zero? (version-compare "v1.0" "V1.0")))
   (is (zero? (version-compare "1.0" "1_0")))
   (is (zero? (version-compare "1.0" "1-0")))
   (is (zero? (version-compare "1.0" "1+0")))
@@ -91,7 +94,8 @@
   (is (anyver/later? "7" nil))
   (is (anyver/later? "1.1.0" "1.1.0-rc2" "1.1.0-alpha1" "1.1"))
 
-  (is (= "v3.1.4" (anyver/latest ["1.0" "v3.1" "v3.1.4" "3.1.3" "2" "1.8"]))))
+  (is (= "v3.1.4" (anyver/latest ["1.0" "v3.1" "v3.1.4" "3.1.3" "2" "1.8"])))
+  (is (= "V2.0" (anyver/latest ["1.0" "V2.0"]))))
 
 (deftest sort-test
   (let [versions ["0.7" "1.0" "1.8" "2" "2.0" "v3.1" "3.1.3" "v3.1.4"]]
